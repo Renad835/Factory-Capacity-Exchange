@@ -1,0 +1,54 @@
+@model FactoryCapacityExchange.MVC.ViewModels.CompanyProfileSetupViewModel
+@{
+    ViewData["Title"] = "Set Up Company Profile";
+}
+
+<div class="company-profile-setup">
+    <section class="company-setup-card" aria-labelledby="setup-heading">
+        <a class="company-setup-brand" asp-controller="CompanyDashboard" asp-action="Index">
+            <span class="company-brand-mark" aria-hidden="true">FCE</span>
+            <span>Factory Capacity Exchange</span>
+        </a>
+
+        <p class="company-eyebrow">COMPANY WORKSPACE</p>
+        <h1 id="setup-heading">Set up your company profile</h1>
+        <p class="company-setup-intro">Add your organization details to continue to your dashboard.</p>
+
+        @if (!string.IsNullOrWhiteSpace(Model.Message))
+        {
+            <div class="alert company-dashboard-alert" role="alert">@Model.Message</div>
+        }
+
+        <form id="companyProfileSetupForm" asp-controller="CompanyDashboard" asp-action="Setup" method="post" asp-antiforgery="true">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="CompanyName" class="form-label">Company name <span aria-hidden="true">*</span></label>
+                <input asp-for="CompanyName" class="form-control" maxlength="150" autocomplete="organization" />
+                <span asp-validation-for="CompanyName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="City" class="form-label">City</label>
+                <input asp-for="City" class="form-control" maxlength="100" autocomplete="address-level2" />
+                <span asp-validation-for="City" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Address" class="form-label">Address</label>
+                <input asp-for="Address" class="form-control" maxlength="250" autocomplete="street-address" />
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Description" class="form-label">Description</label>
+                <textarea asp-for="Description" class="form-control" rows="4" maxlength="500"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <button id="createCompanyProfile" type="submit" class="btn company-setup-submit w-100" style="display:block; visibility:visible; opacity:1; min-height:52px; padding:.85rem 1.25rem; background-color:#713523; color:#fff;">Create Company Profile</button>
+        </form>
+    </section>
+</div>
+
+

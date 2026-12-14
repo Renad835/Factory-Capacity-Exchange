@@ -1,0 +1,79 @@
+@model FactoryCapacityExchange.MVC.ViewModels.NotificationBellViewModel
+@{
+    var accessibleLabel = Model.UnreadCount > 0
+        ? $"Notifications, {Model.UnreadCount} unread"
+        : "Notifications";
+}
+<details class="notification-bell">
+    <summary class="notification-bell-trigger" aria-label="@accessibleLabel" title="@accessibleLabel">
+        <svg class="notification-bell-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg>
+        @if (Model.UnreadCount > 0)
+        {
+            <span class="notification-bell-count" aria-hidden="true">@(Model.UnreadCount > 99 ? "99+" : Model.UnreadCount)</span>
+        }
+        <span class="visually-hidden">@accessibleLabel</span>
+    </summary>
+    <section class="notification-panel" aria-label="Recent notifications">
+        <header class="notification-panel-header">
+            <div><p>YOUR ACTIVITY</p><h2>Notifications</h2></div>
+            @if (Model.UnreadCount > 0) { <span class="notification-panel-count">@Model.UnreadCount unread</span> }
+        </header>
+        @if (Model.IsUnavailable)
+        {
+            <p class="notification-panel-state" role="status">Notifications are temporarily unavailable.</p>
+        }
+        else if (Model.RecentItems.Count == 0)
+        {
+            <p class="notification-panel-state">You are all caught up. New activity will appear here.</p>
+        }
+        else
+        {
+            <div class="notification-panel-list">
+                @foreach (var item in Model.RecentItems)
+                {
+                    var notification = item.Notification;
+                    <article class="notification-preview @(notification.IsRead ? "is-read" : "is-unread")">
+                        @if (!string.IsNullOrWhiteSpace(item.Link))
+                        {
+                            @if (!notification.IsRead)
+                            {
+                                <form class="notification-open-form" asp-controller="Notifications" asp-action="MarkRead" method="post" asp-antiforgery="true">
+                                    <input type="hidden" name="id" value="@notification.NotificationId" />
+                                    <input type="hidden" name="returnUrl" value="@item.Link" />
+                                    <button class="notification-preview-link" type="submit" aria-label="Open notification: @notification.Title">
+                                        <span class="notification-preview-indicator" aria-hidden="true"></span>
+                                        <span class="notification-preview-content"><strong>@notification.Title</strong><span>@notification.Message</span><time datetime="@notification.CreatedAt.ToUniversalTime().ToString("O")">@notification.CreatedAt.ToLocalTime().ToString("g")</time></span>
+                                    </button>
+                                </form>
+                            }
+                            else
+                            {
+                                <a class="notification-preview-link" href="@item.Link">
+                                    <span class="notification-preview-indicator" aria-hidden="true"></span>
+                                    <span class="notification-preview-content"><strong>@notification.Title</strong><span>@notification.Message</span><time datetime="@notification.CreatedAt.ToUniversalTime().ToString("O")">@notification.CreatedAt.ToLocalTime().ToString("g")</time></span>
+                                </a>
+                            }
+                        }
+                        else
+                        {
+                            <div class="notification-preview-link">
+                                <span class="notification-preview-indicator" aria-hidden="true"></span>
+                                <span class="notification-preview-content"><strong>@notification.Title</strong><span>@notification.Message</span><time datetime="@notification.CreatedAt.ToUniversalTime().ToString("O")">@notification.CreatedAt.ToLocalTime().ToString("g")</time></span>
+                            </div>
+                        }
+                        @if (!notification.IsRead)
+                        {
+                            <form asp-controller="Notifications" asp-action="MarkRead" method="post" asp-antiforgery="true">
+                                <input type="hidden" name="id" value="@notification.NotificationId" />
+                                <input type="hidden" name="returnUrl" value="@Model.ReturnUrl" />
+                                <button class="notification-mark-read" type="submit" aria-label="Mark @notification.Title as read" title="Mark as read"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4 10 4 4 8-8" /></svg></button>
+                            </form>
+                        }
+                    </article>
+                }
+            </div>
+        }
+        <footer class="notification-panel-footer"><a asp-controller="Notifications" asp-action="Index">View all notifications <span aria-hidden="true">→</span></a></footer>
+    </section>
+</details>
+

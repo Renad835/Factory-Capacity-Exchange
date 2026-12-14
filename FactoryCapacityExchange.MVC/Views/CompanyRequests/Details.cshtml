@@ -1,0 +1,47 @@
+@model FactoryCapacityExchange.MVC.ViewModels.CompanyRequestDetailsViewModel
+@{ ViewData["Title"] = $"Request #{Model.Request.RequestId}"; }
+<div class="company-dashboard">
+    <partial name="_CompanySidebar" />
+    <div class="company-dashboard-main">
+        <header class="company-dashboard-header"><div><p class="company-eyebrow">REQUEST DETAILS</p><h1>@Model.Request.ProductName</h1><p class="company-welcome">Request #@Model.Request.RequestId · @Model.Request.CategoryName</p></div><a class="btn company-workflow-secondary" asp-action="Index">Back to My Requests</a></header>
+        @if (TempData["CompanySuccess"] is string success) { <div class="alert company-dashboard-alert company-dashboard-alert-success" role="status">@success</div> }
+        @if (TempData["CompanyError"] is string error) { <div class="alert company-dashboard-alert" role="alert">@error</div> }
+        @if (!string.IsNullOrWhiteSpace(Model.Message)) { <div class="alert company-dashboard-alert" role="status">@Model.Message</div> }
+        <p class="company-order-links"><a class="company-workflow-link" asp-controller="RequestFiles" asp-action="Index" asp-route-requestId="@Model.Request.RequestId">View request files</a></p>
+        <section class="company-workflow-card">
+            <div class="company-section-heading"><div><p class="company-eyebrow">REQUEST SUMMARY</p><h2>Request information</h2></div><span class="request-status request-status-@Model.Request.Status.ToLowerInvariant()">@Model.Request.Status</span></div>
+            <dl class="company-detail-grid">
+                <div><dt>Quantity</dt><dd>@Model.Request.Quantity.ToString("N0")</dd></div><div><dt>Deadline</dt><dd>@Model.Request.Deadline.ToString("dd MMM yyyy")</dd></div><div><dt>Created</dt><dd>@Model.Request.CreatedAt.ToString("dd MMM yyyy, HH:mm")</dd></div><div><dt>Material</dt><dd>@(Model.Request.Material ?? "Not specified")</dd></div>
+                <div class="company-detail-wide"><dt>Description</dt><dd>@(Model.Request.Description ?? "No description provided.")</dd></div>
+            </dl>
+            @if (Model.Request.Status == "Open")
+            {
+                <form asp-controller="CompanyRequests" asp-action="Cancel" asp-route-id="@Model.Request.RequestId" method="post" asp-antiforgery="true" class="company-inline-action" onsubmit="return confirm('Cancel this open request?');"><button type="submit" class="btn company-workflow-danger">Cancel Request</button><span>Only open requests can be cancelled.</span></form>
+            }
+        </section>
+
+        <section class="company-workflow-card mt-4">
+            <div class="company-section-heading"><div><p class="company-eyebrow">FACTORY OFFERS</p><h2>Quotations</h2></div><span class="company-request-count">@Model.Quotations.Count offers</span></div>
+            @if (Model.Quotations.Count == 0)
+            {
+                <div class="company-workflow-empty compact"><h3>No quotations yet</h3><p>Quotations from factories will appear here.</p></div>
+            }
+            else
+            {
+                <div class="table-responsive company-table-wrap"><table class="table company-requests-table align-middle mb-0"><thead><tr><th>Factory</th><th>Price</th><th>Delivery</th><th>Notes</th><th>Status</th><th>Submitted</th><th></th></tr></thead><tbody>
+                @foreach (var quotation in Model.Quotations)
+                {
+                    <tr><td><strong>@quotation.FactoryName</strong></td><td>@quotation.Price.ToString("N2")</td><td>@quotation.DeliveryDays days</td><td>@(quotation.Notes ?? "—")</td><td>@quotation.Status</td><td>@quotation.CreatedAt.ToString("dd MMM yyyy")</td><td>
+                    @if (Model.Request.Status == "Open" && quotation.Status == "Pending")
+                    {
+                        <form asp-controller="CompanyRequests" asp-action="AcceptQuotation" asp-route-requestId="@Model.Request.RequestId" asp-route-quotationId="@quotation.QuotationId" method="post" asp-antiforgery="true" onsubmit="return confirm('Accept this quotation and create an order? Other pending quotations for this request will be rejected.');"><button type="submit" class="btn company-workflow-primary btn-sm">Accept &amp; Create Order</button></form>
+                    }
+                    </td></tr>
+                }
+                </tbody></table></div>
+            }
+        </section>
+    </div>
+</div>
+
+

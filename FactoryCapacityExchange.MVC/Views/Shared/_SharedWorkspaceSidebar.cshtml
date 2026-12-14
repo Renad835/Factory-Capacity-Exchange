@@ -1,0 +1,6 @@
+@{var role=User.IsInRole("Admin")?"Admin":User.IsInRole("Factory")?"Factory":"Company";}
+<aside class="shared-sidebar"><a class="shared-brand" asp-controller="Home" asp-action="Index"><img class="fce-logo-compact" src="~/assets/fce-logo-cream.svg" alt="" aria-hidden="true" /> Factory Capacity Exchange</a><p class="shared-sidebar-label">SHARED WORKSPACE</p><nav>
+@if(role=="Company"){<a asp-controller="CompanyDashboard" asp-action="Index">Company dashboard</a><a asp-controller="CompanyRequests" asp-action="Index">My requests</a><a asp-controller="CompanyOrders" asp-action="Index">Orders</a>}
+@if(role=="Factory"){<a asp-controller="FactoryDashboard" asp-action="Index">Factory dashboard</a><a asp-controller="FactoryRequests" asp-action="Index">Browse requests</a><a asp-controller="FactoryOrders" asp-action="Index">Orders</a>}
+@if(role=="Admin"){<a asp-controller="AdminDashboard" asp-action="Index">Admin dashboard</a><a asp-controller="AdminMonitoring" asp-action="Orders">Orders</a>}
+<a asp-controller="Messages" asp-action="Index">Messages</a><a asp-controller="Notifications" asp-action="Index">Notifications </a><a asp-controller="Ratings" asp-action="Index">Ratings</a></nav><form asp-controller="Account" asp-action="Logout" method="post" asp-antiforgery="true"><button type="submit" class="shared-logout">Log out</button></form></aside>

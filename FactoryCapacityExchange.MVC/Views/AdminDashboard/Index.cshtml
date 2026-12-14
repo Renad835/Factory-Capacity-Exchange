@@ -1,0 +1,41 @@
+@model FactoryCapacityExchange.MVC.ViewModels.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    var pending = Model.Factories.Where(x => x.VerificationStatus == "Pending").ToList();
+    var latestRequests = Model.Requests.OrderByDescending(x => x.CreatedAt).Take(6).ToList();
+    var activities = Model.Requests.Select(x => (Date: x.CreatedAt, Type: "Request", Label: x.ProductName, Id: x.RequestId))
+        .Concat(Model.Quotations.Select(x => (Date: x.CreatedAt, Type: "Quotation", Label: x.ProductName, Id: x.QuotationId)))
+        .Concat(Model.Orders.Select(x => (Date: x.OrderDate, Type: "Order", Label: x.ProductName, Id: x.OrderId)))
+        .OrderByDescending(x => x.Date).Take(8).ToList();
+}
+<div class="admin-workspace">
+    <partial name="_AdminSidebar" />
+    <main class="admin-main">
+        <header class="admin-header"><div><p class="admin-eyebrow">PLATFORM OPERATIONS</p><h1>Admin Dashboard</h1><p>Overview of current platform activity.</p></div><a class="btn admin-primary" asp-controller="AdminFactories" asp-action="Pending">Review pending factories (@(Model.FactoriesUnavailable ? "—" : pending.Count.ToString()))</a></header>
+        <section class="admin-stats">
+            <article><span>Users</span><b>@(Model.UsersUnavailable ? "—" : Model.Users.Count.ToString())</b><a asp-controller="AdminUsers" asp-action="Index">View users</a></article>
+            <article><span>Companies</span><b>@(Model.CompaniesUnavailable ? "—" : Model.Companies.Count.ToString())</b><a asp-controller="AdminMonitoring" asp-action="Companies">View companies</a></article>
+            <article><span>Factories</span><b>@(Model.FactoriesUnavailable ? "—" : Model.Factories.Count.ToString())</b><a asp-controller="AdminFactories" asp-action="Pending">Verification queue</a></article>
+            <article><span>Requests</span><b>@(Model.RequestsUnavailable ? "—" : Model.Requests.Count.ToString())</b><a asp-controller="AdminMonitoring" asp-action="Requests">Monitor requests</a></article>
+            <article><span>Quotations</span><b>@(Model.QuotationsUnavailable ? "—" : Model.Quotations.Count.ToString())</b><a asp-controller="AdminMonitoring" asp-action="Quotations">Monitor quotations</a></article>
+            <article><span>Orders</span><b>@(Model.OrdersUnavailable ? "—" : Model.Orders.Count.ToString())</b><a asp-controller="AdminMonitoring" asp-action="Orders">Monitor orders</a></article>
+        </section>
+        <div class="admin-columns">
+            <section class="admin-card"><div class="admin-section-title"><h2>Pending factory verification</h2><a asp-controller="AdminFactories" asp-action="Pending">Open queue</a></div>
+                @if (Model.FactoriesUnavailable) { <p class="admin-muted">Factory data is unavailable.</p> }
+                else if (!pending.Any()) { <p class="admin-empty">No factories are waiting for verification.</p> }
+                else { <ul class="admin-list">@foreach (var factory in pending.Take(6)) { <li><a asp-controller="AdminFactories" asp-action="Details" asp-route-id="@factory.FactoryId">@factory.FactoryName</a><span>@(factory.City ?? "Location not provided")</span></li> }</ul> }
+            </section>
+            <section class="admin-card"><div class="admin-section-title"><h2>Recent platform activity</h2></div>
+                @if (Model.RequestsUnavailable && Model.QuotationsUnavailable && Model.OrdersUnavailable) { <p class="admin-muted">Recent activity is unavailable.</p> }
+                else if (!activities.Any()) { <p class="admin-empty">No recent requests, quotations, or orders.</p> }
+                else { <ol class="admin-activity">@foreach (var item in activities) { var target = item.Type switch { "Request" => Url.Action("RequestDetails", "AdminMonitoring", new { id = item.Id }), "Quotation" => Url.Action("QuotationDetails", "AdminMonitoring", new { id = item.Id }), _ => Url.Action("OrderDetails", "AdminMonitoring", new { id = item.Id }) }; <li><span class="admin-activity-dot"></span><div><a href="@target"><strong>@item.Type</strong> · @item.Label</a><time>@item.Date.ToString("g")</time></div></li> }</ol> }
+            </section>
+        </div>
+        <section class="admin-card admin-latest-requests"><div class="admin-section-title"><h2>Latest manufacturing requests</h2><a asp-controller="AdminMonitoring" asp-action="Requests">All requests</a></div>
+            @if (Model.RequestsUnavailable) { <p class="admin-muted">Request data is unavailable.</p> }
+            else if (!latestRequests.Any()) { <p class="admin-empty">No requests have been created.</p> }
+            else { <div class="table-responsive"><table class="table admin-table"><thead><tr><th>Product</th><th>Company</th><th>Category</th><th>Status</th><th>Created</th></tr></thead><tbody>@foreach (var request in latestRequests) { <tr><td><a asp-controller="AdminMonitoring" asp-action="RequestDetails" asp-route-id="@request.RequestId">@request.ProductName</a></td><td>@request.CompanyName</td><td>@request.CategoryName</td><td>@request.Status</td><td>@request.CreatedAt.ToString("g")</td></tr> }</tbody></table></div> }
+        </section>
+    </main>
+</div>

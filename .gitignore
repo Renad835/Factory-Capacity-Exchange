@@ -1,0 +1,28 @@
+
+*.slnLaunch.user
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.slnLaunch.user
+
+# Build files
+**/bin/
+**/obj/
+
+# Local development settings
+**/appsettings.Development.json
+
+# Database files and backups
+*.bak
+*.mdf
+*.ldf
+
+# Secrets and environment files
+.env
+.env.*
+
+# Generated presentation build files
+**/.codex-presentation-build/
+**/node_modules/

@@ -1,0 +1,109 @@
+@{
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+    var accountName = User.FindFirst("Name")?.Value ?? "Account";
+    var accountInitial = string.IsNullOrWhiteSpace(accountName) ? "A" : accountName[..1].ToUpperInvariant();
+    var accountRole = User.FindFirst("Role")?.Value ?? "";
+    var accountUserId = User.FindFirst("UserId")?.Value;
+    var dashboardController = User.IsInRole("Admin") ? "AdminDashboard" : User.IsInRole("Company") ? "CompanyDashboard" : User.IsInRole("Factory") ? "FactoryDashboard" : "Home";
+    var profileController = User.IsInRole("Admin") ? "AdminUsers" : User.IsInRole("Company") ? "CompanyDashboard" : "FactoryProfile";
+    var profileAction = User.IsInRole("Admin") ? "Details" : User.IsInRole("Company") ? "Profile" : "Index";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FAF7F2" />
+    <title>@ViewData["Title"] · Factory Capacity Exchange</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/FactoryCapacityExchange.MVC.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <a class="site-skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+        <div class="site-nav-inner">
+            <a class="site-brand" asp-controller="@dashboardController" asp-action="Index" aria-label="Factory Capacity Exchange dashboard">
+                <img class="site-logo" src="~/assets/fce-logo-cream.svg" alt="" aria-hidden="true" />
+                <span class="site-brand-copy"><strong>Factory Capacity Exchange</strong><small>MANUFACTURING NETWORK</small></span>
+            </a>
+            <button class="site-nav-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
+            <div class="site-nav-content" id="site-navigation">
+                <div class="site-nav-links">
+                    @if (!isAuthenticated)
+                    {
+                        <a class="site-nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                        <a class="site-nav-link" asp-controller="Account" asp-action="Login">Sign in</a>
+                        <a class="site-nav-link site-nav-link-primary" asp-controller="Account" asp-action="Register">Create account</a>
+                    }
+                    else if (User.IsInRole("Admin"))
+                    {
+                        <a class="site-nav-link" asp-controller="AdminDashboard" asp-action="Index">Dashboard</a>
+                        <a class="site-nav-link" asp-controller="AdminFactories" asp-action="Pending">Verification</a>
+                        <details class="site-nav-group"><summary>Manage <span aria-hidden="true">⌄</span></summary><div class="site-nav-group-panel"><a asp-controller="AdminUsers" asp-action="Index">Users</a><a asp-controller="AdminMonitoring" asp-action="Companies">Companies</a><a asp-controller="AdminMonitoring" asp-action="Requests">Requests</a><a asp-controller="AdminMonitoring" asp-action="Quotations">Quotations</a><a asp-controller="AdminMonitoring" asp-action="Orders">Orders</a></div></details>
+                    }
+                    else if (User.IsInRole("Company"))
+                    {
+                        <a class="site-nav-link" asp-controller="CompanyDashboard" asp-action="Index">Dashboard</a>
+                        <a class="site-nav-link" asp-controller="CompanyRequests" asp-action="Index">My requests</a>
+                        <a class="site-nav-link site-nav-link-primary" asp-controller="CompanyRequests" asp-action="Create">Create request</a>
+                        <a class="site-nav-link" asp-controller="CompanyOrders" asp-action="Index">Orders</a>
+                    }
+                    else if (User.IsInRole("Factory"))
+                    {
+                        <a class="site-nav-link" asp-controller="FactoryDashboard" asp-action="Index">Dashboard</a>
+                        <a class="site-nav-link" asp-controller="FactoryMachines" asp-action="Index">Machines</a>
+                        <a class="site-nav-link" asp-controller="FactoryRequests" asp-action="Index">Browse requests</a>
+                        <details class="site-nav-group"><summary>Workspace <span aria-hidden="true">⌄</span></summary><div class="site-nav-group-panel"><a asp-controller="FactoryQuotations" asp-action="Index">Quotations</a><a asp-controller="FactoryOrders" asp-action="Index">Orders</a><a asp-controller="FactoryProfile" asp-action="Index">Factory profile</a></div></details>
+                    }
+                </div>
+                <div class="site-nav-actions">
+                    @if (isAuthenticated)
+                    {
+                        @await Component.InvokeAsync("MessageUnreadBadge")
+                        <a class="site-icon-link" asp-controller="Ratings" asp-action="Index" aria-label="Ratings" title="Ratings"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z" /></svg></a>
+                        @await Component.InvokeAsync("NotificationBell")
+                        <details class="site-user-menu">
+                            <summary><span class="site-user-avatar" aria-hidden="true">@accountInitial</span><span class="site-user-meta"><strong>@accountName</strong><small>@accountRole</small></span><span class="site-user-chevron" aria-hidden="true">⌄</span></summary>
+                            <div class="site-user-dropdown"><span class="site-user-dropdown-label">Signed in as</span><strong>@accountName</strong><small>@User.FindFirst("Email")?.Value</small>
+                                @if (User.IsInRole("Admin")) { <a class="site-user-profile-link" asp-controller="@profileController" asp-action="@profileAction" asp-route-id="@accountUserId">View account</a> }
+                                else { <a class="site-user-profile-link" asp-controller="@profileController" asp-action="@profileAction">Profile</a> }
+                                <form asp-controller="Account" asp-action="Logout" method="post" asp-antiforgery="true"><button type="submit" class="site-logout-button"><span aria-hidden="true">↪</span> Sign out</button></form>
+                            </div>
+                        </details>
+                    }
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+    <main id="main-content" class="site-main" role="main">@RenderBody()</main>
+    <footer class="site-footer">
+    <div class="site-footer-inner">
+        <div class="site-footer-brand-block">
+            <a class="site-footer-brand" asp-controller="@dashboardController" asp-action="Index"><img class="site-logo site-logo-light" src="~/assets/fce-logo-cream.svg" alt="" aria-hidden="true" /><span>Factory Capacity Exchange</span></a>
+            <p>Connecting manufacturing needs with production capacity.</p>
+            <small class="site-footer-caption">A clearer route from request to delivery.</small>
+        </div>
+        <nav class="site-footer-nav" aria-label="Footer navigation">
+            <div class="site-footer-nav-group"><strong>Explore</strong><a asp-controller="Home" asp-action="Index">Home</a><a asp-controller="Home" asp-action="Privacy">Privacy</a></div>
+            <div class="site-footer-nav-group">
+                <strong>Workspace</strong>
+                @if (isAuthenticated && User.IsInRole("Admin")) { <a asp-controller="AdminDashboard" asp-action="Index">Admin dashboard</a> }
+                else if (isAuthenticated && User.IsInRole("Company")) { <a asp-controller="CompanyDashboard" asp-action="Index">Company dashboard</a> }
+                else if (isAuthenticated && User.IsInRole("Factory")) { <a asp-controller="FactoryDashboard" asp-action="Index">Factory dashboard</a> }
+                else { <a asp-controller="Account" asp-action="Login">Sign in</a><a asp-controller="Account" asp-action="Register">Create account</a> }
+                @if (isAuthenticated) { <a asp-controller="Messages" asp-action="Index">Messages</a><a asp-controller="Notifications" asp-action="Index">Notifications</a> }
+            </div>
+        </nav>
+        <div class="site-footer-meta"><span class="site-footer-rule" aria-hidden="true"></span><small>© @DateTime.UtcNow.Year Factory Capacity Exchange</small></div>
+    </div>
+</footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+

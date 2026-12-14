@@ -1,0 +1,100 @@
+@{
+    ViewData["Title"] = "Manufacturing, connected";
+    var signedIn = User.Identity?.IsAuthenticated == true;
+}
+
+<div class="home-experience">
+    <section class="home-hero-band" aria-labelledby="home-title">
+        <div class="home-hero-inner">
+            <div class="landing-hero-copy">
+                <p class="landing-eyebrow"><span></span> THE FACTORY CAPACITY EXCHANGE</p>
+                <h1 id="home-title">Turn idle capacity<br /><em>into opportunity.</em></h1>
+                <p class="landing-lead">Connect with trusted manufacturing partners and make the most of available factory capacity.</p>
+                <div class="landing-actions">
+                    @if (signedIn && User.IsInRole("Admin"))
+                    {
+                        <a class="btn landing-primary" asp-controller="AdminDashboard" asp-action="Index">Open admin dashboard <span aria-hidden="true">→</span></a>
+                    }
+                    else if (signedIn && User.IsInRole("Company"))
+                    {
+                        <a class="btn landing-primary" asp-controller="CompanyDashboard" asp-action="Index">Open company dashboard <span aria-hidden="true">→</span></a>
+                    }
+                    else if (signedIn && User.IsInRole("Factory"))
+                    {
+                        <a class="btn landing-primary" asp-controller="FactoryDashboard" asp-action="Index">Open factory dashboard <span aria-hidden="true">→</span></a>
+                    }
+                    else
+                    {
+                        <a class="btn landing-primary" asp-controller="Account" asp-action="Register">Join the exchange <span aria-hidden="true">→</span></a>
+                        <a class="landing-secondary" href="#how-it-works">Learn more <span aria-hidden="true">↓</span></a>
+                    }
+                </div>
+                <div class="landing-trust-row"><span class="landing-trust-mark" aria-hidden="true">✓</span><span>A considered way to connect production needs and capability.</span></div>
+            </div>
+            <div class="landing-visual" role="group" aria-label="Real photograph of a modern manufacturing floor with illustrative exchange dashboard cards">
+                <div class="landing-photo-shell">
+                    <img class="landing-photo" src="https://images.unsplash.com/photo-1716643863806-989dd76ae093?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" alt="Modern factory floor with production machinery, conveyor equipment, and overhead lighting" fetchpriority="high" />
+                    <span class="landing-photo-caption"><i></i> MADE FOR REAL PRODUCTION</span>
+                </div>
+                <article class="landing-float landing-float-capacity" aria-label="Illustrative available capacity card">
+                    <div class="landing-float-heading"><span class="landing-float-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V9l4 3 4-7 4 5 4-2v11zM3 19h18" /></svg></span><span><small>AVAILABLE CAPACITY</small><strong>Ready for new work</strong></span><i class="landing-card-status" aria-hidden="true"></i></div>
+                    <div class="landing-card-detail"><span>Machining</span><span>Open for inquiry</span></div>
+                    <span class="landing-card-note">Illustrative example</span>
+                </article>
+                <article class="landing-float landing-float-request" aria-label="Illustrative manufacturing request card">
+                    <div class="landing-float-heading"><span class="landing-float-icon landing-float-icon--light" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v5h4M10 13h5M10 17h5" /></svg></span><span><small>MANUFACTURING REQUEST</small><strong>Precision components</strong></span></div>
+                    <div class="landing-card-detail"><span>Material</span><b>Stainless steel</b></div>
+                    <span class="landing-card-note">Illustrative example</span>
+                </article>
+                <article class="landing-float landing-float-match" aria-label="Illustrative smart matching card">
+                    <span class="landing-match-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></svg></span><span class="landing-match-copy"><small>SMART MATCHING</small><strong>Capabilities aligned</strong><span>CNC machining · Finishing</span><small class="landing-match-note">Illustrative match</small></span><span class="landing-match-arrow" aria-hidden="true">↗</span>
+                </article>
+            </div>
+        </div>
+        <div class="home-hero-foot"><span>CAPABILITY</span><i></i><span>CONNECTION</span><i></i><span>OPPORTUNITY</span><a href="#how-it-works">EXPLORE THE EXCHANGE <b>↓</b></a></div>
+    </section>
+
+    <div class="home-chapters">
+        <section class="home-proof-section" aria-label="Exchange benefits">
+            <div class="home-proof">
+                <div><span class="landing-feature-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M16 3 26 7v8c0 7-4 11-10 14C10 26 6 22 6 15V7zM11 16l3 3 7-7"/></svg></span><span><strong>Verified participants</strong><small>Trusted &amp; reliable</small></span></div>
+                <div><span class="landing-feature-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><circle cx="8" cy="16" r="3"/><circle cx="24" cy="8" r="3"/><circle cx="24" cy="24" r="3"/><path d="m11 15 10-6m-10 8 10 6"/></svg></span><span><strong>Connected marketplace</strong><small>Companies &amp; factories</small></span></div>
+                <div><span class="landing-feature-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M5 25h22M8 21V9h16v12M12 9V5h8v4M12 15h8M12 18h5"/></svg></span><span><strong>Greater efficiency</strong><small>Optimize resources</small></span></div>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="home-process" aria-labelledby="process-title">
+            <header class="home-chapter-heading">
+                <p class="landing-eyebrow">HOW IT WORKS</p>
+                <h2 id="process-title">Connect. Match. Grow.</h2>
+                <p>A clear path brings companies and capable factories together, from first request through delivery.</p>
+            </header>
+            <div class="landing-step-grid">
+                <article class="landing-step landing-step--brief"><span class="landing-step-number">01</span><span class="landing-step-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M8 4h11l6 6v18H8zM19 4v7h6M12 16h9M12 20h9M12 24h6"/></svg></span><h3>Connect</h3><p>Companies publish manufacturing requests and factories create profiles that show what they can make.</p></article>
+                <article class="landing-step landing-step--match"><span class="landing-step-number">02</span><span class="landing-step-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><circle cx="13" cy="13" r="7"/><path d="m18 18 8 8M9 13h8M13 9v8"/></svg></span><h3>Match</h3><p>Verified factories submit quotations for eligible requests and companies compare their options.</p></article>
+                <article class="landing-step landing-step--delivery"><span class="landing-step-number">03</span><span class="landing-step-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M4 10h19M18 5l5 5-5 5M28 22H9m5-5-5 5 5 5"/></svg></span><h3>Grow</h3><p>Accepted quotations become orders, with both sides following progress and delivery together.</p></article>
+            </div>
+        </section>
+
+        <section class="home-journeys" aria-label="Choose your side of the exchange">
+            <article class="journey-panel journey-company">
+                <div class="journey-visual"><span class="journey-kicker">FOR COMPANIES <b>01</b></span><img class="journey-illustration" src="~/assets/company-exchange.svg" alt="A manufacturing request and quotation connected" /></div>
+                <div class="journey-copy"><p class="landing-eyebrow">FIND THE RIGHT PARTNER</p><h2>Find the right manufacturing partner</h2><p>Post your requirements, review quotations, and manage orders with ease.</p><ul><li>Create manufacturing requests</li><li>Compare trusted suppliers</li><li>Track orders and delivery</li></ul></div>
+                <a class="journey-link" asp-controller="Account" asp-action="Register" asp-route-role="Company">Join as a company <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="journey-panel journey-factory">
+                <div class="journey-visual"><span class="journey-kicker">FOR FACTORIES <b>02</b></span><img class="journey-illustration" src="~/assets/factory-capacity.svg" alt="Manufacturing capability connected to new opportunities" /></div>
+                <div class="journey-copy"><p class="landing-eyebrow">PUT CAPABILITY TO WORK</p><h2>Maximize your production capacity</h2><p>Showcase your capabilities and attract new business opportunities.</p><ul><li>Create a factory profile</li><li>Manage available capacity</li><li>Quote on eligible requests</li></ul></div>
+                <a class="journey-link" asp-controller="Account" asp-action="Register" asp-route-role="Factory">Join as a factory <span aria-hidden="true">→</span></a>
+            </article>
+        </section>
+
+        <section class="home-final-cta" aria-labelledby="home-cta-title">
+            <div class="home-cta-copy"><p class="landing-eyebrow">A NETWORK BUILT TO MOVE WORK FORWARD</p><h2 id="home-cta-title">Be part of a smarter manufacturing network.</h2><p>Join Factory Capacity Exchange today and open the door to new production partnerships.</p></div>
+            <div class="home-cta-art" aria-hidden="true"><img src="~/assets/industrial-network.svg" alt="" /></div>
+            <div class="home-cta-actions"><a class="btn landing-primary" asp-controller="Account" asp-action="Register">Join the exchange <span aria-hidden="true">→</span></a><a class="landing-secondary" asp-controller="Account" asp-action="Login">Already a member? Sign in</a></div>
+        </section>
+    </div>
+</div>
+
+

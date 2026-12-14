@@ -1,0 +1,57 @@
+@model FactoryCapacityExchange.MVC.ViewModels.CompanyOrderDetailsViewModel
+@{ ViewData["Title"] = $"Order #{Model.Order.OrderId}"; }
+<div class="company-dashboard">
+    <partial name="_CompanySidebar" />
+    <div class="company-dashboard-main">
+        <header class="company-dashboard-header"><div><p class="company-eyebrow">ORDER DETAILS</p><h1>Order #@Model.Order.OrderId</h1><p class="company-welcome">@Model.Order.ProductName · Factory @Model.Order.FactoryName</p></div><a class="btn company-workflow-secondary" asp-action="Index">Back to Orders</a></header>
+        @if (TempData["CompanySuccess"] is string success) { <div class="alert company-dashboard-alert company-dashboard-alert-success" role="status">@success</div> }
+        @if (TempData["CompanyError"] is string error) { <div class="alert company-dashboard-alert" role="alert">@error</div> }
+        @if (!string.IsNullOrWhiteSpace(Model.Message)) { <div class="alert company-dashboard-alert" role="status">@Model.Message</div> }
+        <div class="company-order-links"><a class="company-workflow-link" asp-controller="Messages" asp-action="Order" asp-route-id="@Model.Order.OrderId">Messages with @Model.Order.FactoryName</a><span> · </span><a class="company-workflow-link" asp-controller="RequestFiles" asp-action="Index" asp-route-requestId="@Model.Order.RequestId">Request files</a></div>
+        @if (Model.CanRate)
+        {
+            <div class="company-inline-action"><a class="btn company-workflow-primary" asp-controller="Ratings" asp-action="Create" asp-route-orderId="@Model.Order.OrderId">Rate this factory</a></div>
+        }
+        else if (Model.RatingCheckUnavailable && Model.Order.CurrentStatus == "Delivered")
+        {
+            <p class="company-form-hint">We couldn't confirm whether this order was already rated. Open Ratings to check before submitting.</p>
+        }
+        <section class="company-workflow-card">
+            <div class="company-section-heading"><div><p class="company-eyebrow">ORDER SUMMARY</p><h2>@Model.Order.ProductName</h2></div><span class="request-status request-status-@Model.Order.CurrentStatus.ToLowerInvariant()">@Model.Order.CurrentStatus</span></div>
+            <dl class="company-detail-grid">
+                <div><dt>Factory</dt><dd>@Model.Order.FactoryName</dd></div><div><dt>Request</dt><dd><a class="company-workflow-link" asp-controller="CompanyRequests" asp-action="Details" asp-route-id="@Model.Order.RequestId">#@Model.Order.RequestId · @Model.Order.ProductName</a></dd></div><div><dt>Quotation</dt><dd>#@Model.Order.QuotationId</dd></div><div><dt>Total price</dt><dd>@Model.Order.TotalPrice.ToString("N2")</dd></div><div><dt>Order date</dt><dd>@Model.Order.OrderDate.ToString("dd MMM yyyy, HH:mm")</dd></div><div><dt>Delivery date</dt><dd>@(Model.Order.DeliveryDate?.ToString("dd MMM yyyy") ?? "Not set")</dd></div>
+            </dl>
+            @if (Model.Order.CurrentStatus == "ReadyForDelivery")
+            {
+                <form asp-controller="CompanyOrders" asp-action="ConfirmReceipt" asp-route-id="@Model.Order.OrderId" method="post" asp-antiforgery="true" class="company-inline-action" onsubmit="return confirm('Confirm that you received this order? This marks the order Delivered.');"><button type="submit" class="btn company-workflow-primary">Confirm Receipt</button></form>
+            }
+            else if (Model.Order.CurrentStatus == "Confirmed")
+            {
+                <form asp-controller="CompanyOrders" asp-action="Cancel" asp-route-id="@Model.Order.OrderId" method="post" asp-antiforgery="true" class="company-cancel-order-form" onsubmit="return confirm('Cancel this confirmed order?');">
+                    <label for="orderCancelNotes" class="form-label">Cancellation reason <span aria-hidden="true">*</span></label>
+                    <textarea id="orderCancelNotes" name="Notes" class="form-control" rows="3" maxlength="450" required></textarea>
+                    <button type="submit" class="btn company-workflow-danger mt-2">Cancel Order</button>
+                </form>
+                <p class="company-form-hint">Companies can cancel an order only while it is Confirmed. A reason is required.</p>
+            }
+        </section>
+
+        <section class="company-workflow-card mt-4">
+            <div class="company-section-heading"><div><p class="company-eyebrow">AUDIT TRAIL</p><h2>Status history</h2></div></div>
+            @if (Model.History.Count == 0)
+            {
+                <div class="company-workflow-empty compact"><p>No status history is available.</p></div>
+            }
+            else
+            {
+                <ol class="company-history-list">@foreach (var entry in Model.History)
+                {
+                    <li><span class="company-history-dot" aria-hidden="true"></span><div><strong>@entry.Status</strong><time datetime="@entry.UpdatedAt.ToString("O")">@entry.UpdatedAt.ToString("dd MMM yyyy, HH:mm")</time>@if (!string.IsNullOrWhiteSpace(entry.Notes)) { <p>@entry.Notes</p> }</div></li>
+                }</ol>
+            }
+        </section>
+    </div>
+</div>
+
+
+

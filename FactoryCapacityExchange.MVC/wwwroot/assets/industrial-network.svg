@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" role="img" aria-labelledby="title desc">
+  <title id="title">Connected manufacturing network</title>
+  <desc id="desc">A factory line connected by copper exchange paths to company, production and delivery nodes.</desc>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#EAD9C8"/><stop offset="1" stop-color="#EAD9C8"/></linearGradient>
+    <linearGradient id="factory" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#B65F45"/><stop offset="1" stop-color="#493027"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="#493027" stroke-opacity=".12" stroke-width="1"/></pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="16" stdDeviation="12" flood-color="#493027" flood-opacity=".17"/></filter>
+  </defs>
+  <rect x="38" y="25" width="564" height="452" rx="34" fill="url(#plate)"/>
+  <rect x="38" y="25" width="564" height="452" rx="34" fill="url(#grid)"/>
+  <path d="M83 356c72-97 146-117 221-58s126 58 215-19" fill="none" stroke="#D18A68" stroke-width="7" stroke-linecap="round" stroke-dasharray="3 16"/>
+  <path d="m503 266 25 9-18 20" fill="none" stroke="#D18A68" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <g filter="url(#shadow)">
+    <path d="M100 256h194v133H100z" fill="url(#factory)"/>
+    <path d="m100 256 73-54v54l67-49v49h54" fill="#B65F45"/>
+    <path d="M119 247v-79h35v53M168 244v-98h31v74" fill="#493027" stroke="#FAF7F2" stroke-opacity=".45" stroke-width="4"/>
+    <path d="M122 291h30v41h-30zm49 0h30v41h-30zm49 0h30v41h-30z" fill="#EAD9C8"/>
+    <path d="M100 389h194" stroke="#493027" stroke-opacity=".3" stroke-width="8"/>
+  </g>
+  <g transform="translate(383 145)" filter="url(#shadow)">
+    <path d="M0-66 13-76l14 8 16-3 8 15 15 8 1 16 10 13-8 14 3 16-15 8-8 15-16-1-14 10-13-9-16 2-7-15-15-8 2-16-10-13 9-14-2-16 15-7 8-15 16 2z" fill="#493027"/>
+    <circle r="39" fill="#D18A68"/>
+    <circle r="24" fill="#FAF7F2"/>
+    <circle r="11" fill="#493027"/>
+  </g>
+  <g fill="#FAF7F2" stroke="#493027" stroke-width="5" filter="url(#shadow)">
+    <circle cx="89" cy="361" r="32"/><circle cx="541" cy="257" r="32"/><circle cx="494" cy="398" r="32"/>
+  </g>
+  <g fill="none" stroke="#493027" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M76 364h25m-9-10 11 10-11 10M528 260h25m-9-10 11 10-11 10M482 401h25m-9-10 11 10-11 10"/>
+  </g>
+  <path d="M296 355h49c17 0 23-16 32-28" fill="none" stroke="#D18A68" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="356" cy="321" r="7" fill="#FAF7F2" stroke="#D18A68" stroke-width="4"/>
+  <path d="M296 376h133c22 0 32 7 46 18" fill="none" stroke="#B65F45" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 11"/>
+  <text x="88" y="433" fill="#493027" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2">PRODUCTION NETWORK</text>
+</svg>

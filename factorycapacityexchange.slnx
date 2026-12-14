@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="FactoryCapacityExchange.MVC/FactoryCapacityExchange.MVC.csproj" />
+  <Project Path="factorycapacityexchange/factorycapacityexchange.csproj" />
+</Solution>

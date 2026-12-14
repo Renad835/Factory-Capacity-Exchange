@@ -1,0 +1,3 @@
+@model FactoryCapacityExchange.MVC.ViewModels.RatingDetailsViewModel
+@{ViewData["Title"]="Rating Details";}
+<div class="shared-workspace"><partial name="_SharedWorkspaceSidebar"/><main class="shared-main"><p class="shared-eyebrow">RATING #@Model.Rating.RatingId</p><h1>Order #@Model.Rating.OrderId</h1><section class="shared-card"><header class="shared-rating-header"><div><h2>@Model.Rating.FactoryName</h2><p>Rated by @Model.Rating.CompanyName</p></div><strong class="shared-score">@Model.Rating.Score / 5</strong></header><p>@(Model.Rating.Review??"No written review")</p><time>@Model.Rating.CreatedAt.ToString("g")</time></section><a asp-action="Index">Back to ratings</a></main></div>

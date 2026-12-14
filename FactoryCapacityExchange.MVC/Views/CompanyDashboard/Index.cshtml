@@ -1,0 +1,228 @@
+@model FactoryCapacityExchange.MVC.ViewModels.CompanyDashboardViewModel
+@{
+    ViewData["Title"] = "Company Dashboard";
+
+    var requests = Model.Requests ?? new List<FactoryCapacityExchange.MVC.ViewModels.ManufacturingRequestDto>();
+    var latestRequests = requests.OrderByDescending(request => request.CreatedAt).Take(5).ToList();
+    var totalRequests = requests.Count;
+    var openRequests = requests.Count(request => string.Equals(request.Status, "Open", StringComparison.OrdinalIgnoreCase));
+    var assignedRequests = requests.Count(request => string.Equals(request.Status, "Assigned", StringComparison.OrdinalIgnoreCase));
+    var completedRequests = requests.Count(request => string.Equals(request.Status, "Completed", StringComparison.OrdinalIgnoreCase));
+    var cancelledRequests = requests.Count(request => string.Equals(request.Status, "Cancelled", StringComparison.OrdinalIgnoreCase));
+}
+
+<div class="company-dashboard">
+    <partial name="_CompanySidebar" />
+
+    <div class="company-dashboard-main">
+        <header class="company-dashboard-header">
+            <div>
+                <p class="company-eyebrow">COMPANY WORKSPACE</p>
+                <h1>Dashboard</h1>
+                <p class="company-welcome">
+                    Welcome back, <strong>@(Model.Company?.CompanyName ?? "Company")</strong>.
+                    Here is your workspace at a glance.
+                </p>
+            </div>
+            <div class="company-header-date">
+                <span class="company-header-dot" aria-hidden="true"></span>
+                Factory Capacity Exchange
+            </div>
+        </header>
+
+        @if (TempData["CompanySuccess"] is string workflowSuccess) { <div class="alert company-dashboard-alert company-dashboard-alert-success" role="status">@workflowSuccess</div> }
+        @if (TempData["CompanyError"] is string workflowError) { <div class="alert company-dashboard-alert" role="alert">@workflowError</div> }
+        @if (TempData["CompanyProfileSuccess"] is string successMessage)
+        {
+            <div class="alert company-dashboard-alert company-dashboard-alert-success" role="status">@successMessage</div>
+        }
+        @if (TempData["CompanyProfileNotice"] is string noticeMessage)
+        {
+            <div class="alert company-dashboard-alert" role="status">@noticeMessage</div>
+        }
+        @if (!string.IsNullOrWhiteSpace(Model.Message))
+        {
+            <div class="alert company-dashboard-alert" role="status">
+                <span class="company-alert-icon" aria-hidden="true">i</span>
+                <span>@Model.Message</span>
+            </div>
+        }
+
+        @if (Model.Company is not null && !Model.RequestsUnavailable)
+        {
+        <section class="company-stats-grid" aria-label="Request statistics">
+            <article class="company-stat-card">
+                <div class="company-stat-top">
+                    <span class="company-stat-icon icon-total" aria-hidden="true">▤</span>
+                    <span class="company-stat-caption">All requests</span>
+                </div>
+                <div class="company-stat-value">@totalRequests</div>
+                <div class="company-stat-label">Total Requests</div>
+            </article>
+            <article class="company-stat-card">
+                <div class="company-stat-top">
+                    <span class="company-stat-icon icon-open" aria-hidden="true">◷</span>
+                    <span class="company-stat-caption">Taking quotations</span>
+                </div>
+                <div class="company-stat-value">@openRequests</div>
+                <div class="company-stat-label">Open Requests</div>
+            </article>
+            <article class="company-stat-card">
+                <div class="company-stat-top">
+                    <span class="company-stat-icon icon-assigned" aria-hidden="true">↗</span>
+                    <span class="company-stat-caption">Work assigned</span>
+                </div>
+                <div class="company-stat-value">@assignedRequests</div>
+                <div class="company-stat-label">Assigned Requests</div>
+            </article>
+            <article class="company-stat-card">
+                <div class="company-stat-top">
+                    <span class="company-stat-icon icon-completed" aria-hidden="true">✓</span>
+                    <span class="company-stat-caption">Successfully delivered</span>
+                </div>
+                <div class="company-stat-value">@completedRequests</div>
+                <div class="company-stat-label">Completed Requests</div>
+            </article>
+                    <article class="company-stat-card">
+                <div class="company-stat-top"><span class="company-stat-icon icon-total" aria-hidden="true">×</span><span class="company-stat-caption">Closed requests</span></div>
+                <div class="company-stat-value">@cancelledRequests</div>
+                <div class="company-stat-label">Cancelled Requests</div>
+            </article></section>
+        }
+
+        @if (Model.Company is not null)
+        {
+            <section class="company-profile-card" aria-labelledby="company-profile-heading">
+                <div class="company-section-heading">
+                    <div>
+                        <p class="company-eyebrow">YOUR ORGANIZATION</p>
+                        <h2 id="company-profile-heading">Company Profile</h2>
+                    </div>
+                    <span class="company-profile-badge">Company</span>
+                </div>
+                <div class="company-profile-grid">
+                    <div class="company-profile-main">
+                        <span class="company-profile-avatar" aria-hidden="true">
+                            @(string.IsNullOrWhiteSpace(Model.Company.CompanyName) ? "C" : Model.Company.CompanyName[..1].ToUpperInvariant())
+                        </span>
+                        <div>
+                            <h3>@Model.Company.CompanyName</h3>
+                            @if (!string.IsNullOrWhiteSpace(Model.Company.City))
+                            {
+                                <p class="company-profile-city"><span aria-hidden="true">⌖</span> @Model.Company.City</p>
+                            }
+                        </div>
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(Model.Company.Address))
+                    {
+                        <div class="company-profile-detail">
+                            <span class="company-detail-label">Address</span>
+                            <span>@Model.Company.Address</span>
+                        </div>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.Company.Description))
+                    {
+                        <div class="company-profile-detail company-description">
+                            <span class="company-detail-label">About</span>
+                            <span>@Model.Company.Description</span>
+                        </div>
+                    }
+                </div>
+            </section>
+        }
+
+        <section class="company-requests-section" aria-labelledby="requests-heading">
+            <div class="company-section-heading requests-heading">
+                <div>
+                    <p class="company-eyebrow">YOUR ACTIVITY</p>
+                    <h2 id="requests-heading">Manufacturing Requests</h2>
+                </div>
+                @if (Model.Company is not null)
+                {
+                    <span class="company-request-count">Showing @latestRequests.Count of @totalRequests</span><a class="company-workflow-link" asp-controller="CompanyRequests" asp-action="Index">View all requests</a>
+                }
+            </div>
+
+            @if (Model.Company is null)
+            {
+                <div class="company-empty-state" role="status">
+                    <h3>Company profile unavailable</h3>
+                    <p>Request data will appear here after your company profile loads.</p>
+                </div>
+            }
+            else if (Model.RequestsUnavailable)
+            {
+                <div class="company-empty-state" role="status">
+                    <h3>Requests are temporarily unavailable</h3>
+                    <p>Please refresh the dashboard shortly to load your latest activity.</p>
+                </div>
+            }
+            else if (requests.Count == 0)
+            {
+                <div class="company-empty-state">
+                    <div class="company-empty-icon" aria-hidden="true">▤</div>
+                    <h3>No manufacturing requests yet</h3>
+                    <p>Your requests will appear here once they have been created.</p>
+                    <a class="btn company-workflow-primary" asp-controller="CompanyRequests" asp-action="Create">Create Request</a>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive company-table-wrap">
+                    <table class="table company-requests-table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th scope="col">Request ID</th>
+                                <th scope="col">Product Name</th>
+                                <th scope="col">Category</th>
+                                <th scope="col">Quantity</th>
+                                <th scope="col">Deadline</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Created At</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var request in latestRequests)
+                            {
+                                var statusClass = request.Status switch
+                                {
+                                    "Open" => "request-status-open",
+                                    "Assigned" => "request-status-assigned",
+                                    "Completed" => "request-status-completed",
+                                    "Cancelled" => "request-status-cancelled",
+                                    _ => "request-status-default"
+                                };
+
+                                <tr>
+                                    <td><a class="request-id company-workflow-link" asp-controller="CompanyRequests" asp-action="Details" asp-route-id="@request.RequestId">#@request.RequestId</a></td>
+                                    <td>
+                                        <span class="request-product">@request.ProductName</span>
+                                        @if (!string.IsNullOrWhiteSpace(request.Material))
+                                        {
+                                            <span class="request-material">@request.Material</span>
+                                        }
+                                    </td>
+                                    <td>@request.CategoryName</td>
+                                    <td>@request.Quantity.ToString("N0")</td>
+                                    <td>@request.Deadline.ToString("dd MMM yyyy")</td>
+                                    <td><span class="request-status @statusClass">@request.Status</span></td>
+                                    <td>@request.CreatedAt.ToString("dd MMM yyyy, HH:mm")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </section>
+
+        <footer class="company-dashboard-footer">
+            <span>Factory Capacity Exchange</span>
+            <span>Capacity built on collaboration.</span>
+        </footer>
+    </div>
+</div>
+
+
+
+
+

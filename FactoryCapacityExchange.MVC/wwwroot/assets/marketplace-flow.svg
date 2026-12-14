@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" role="img" aria-labelledby="title desc">
+  <title id="title">Manufacturing marketplace connection</title>
+  <desc id="desc">A refined abstract composition connecting a production request with verified factory capacity through the exchange.</desc>
+  <defs>
+    <linearGradient id="warm-shape" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E9D9C7"/><stop offset="1" stop-color="#D6B99B"/></linearGradient>
+    <linearGradient id="hub" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#984A32"/><stop offset="1" stop-color="#713523"/></linearGradient>
+    <linearGradient id="dark-card" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#574034"/><stop offset="1" stop-color="#3B241B"/></linearGradient>
+    <filter id="lift" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#3B241B" flood-opacity=".17"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="22"/></filter>
+  </defs>
+  <ellipse cx="405" cy="315" rx="285" ry="224" fill="url(#warm-shape)" opacity=".62"/>
+  <ellipse cx="418" cy="343" rx="214" ry="157" fill="#B8754D" opacity=".11" filter="url(#soft)"/>
+  <path d="M104 337c64-147 189-220 330-191 114 23 200 114 247 243" fill="none" stroke="#B8754D" stroke-opacity=".48" stroke-width="2" stroke-dasharray="3 10"/>
+  <path d="M118 386c100 124 237 169 385 112 74-29 129-81 171-151" fill="none" stroke="#713523" stroke-opacity=".2" stroke-width="2"/>
+
+  <!-- Request brief -->
+  <g filter="url(#lift)" transform="rotate(-7 220 257)">
+    <rect x="86" y="137" width="260" height="268" rx="22" fill="#F3EADF" stroke="#D6B99B" stroke-width="2"/>
+    <rect x="106" y="157" width="220" height="112" rx="14" fill="#E9D9C7"/>
+    <rect x="123" y="174" width="76" height="78" rx="11" fill="#713523"/>
+    <path d="M143 227v-26h16v14l15-10v22m-39 0h49" fill="none" stroke="#F3EADF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="290" cy="192" r="18" fill="#B8754D" opacity=".92"/>
+    <path d="M281 192h18m-7-7 8 7-8 7" fill="none" stroke="#F3EADF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="107" y="290" width="126" height="9" rx="4.5" fill="#574034" opacity=".78"/>
+    <rect x="107" y="310" width="197" height="6" rx="3" fill="#574034" opacity=".24"/>
+    <rect x="107" y="326" width="170" height="6" rx="3" fill="#574034" opacity=".18"/>
+    <rect x="107" y="352" width="94" height="28" rx="14" fill="#D6B99B"/>
+    <circle cx="122" cy="366" r="4" fill="#713523"/><rect x="133" y="363" width="53" height="6" rx="3" fill="#574034" opacity=".7"/>
+  </g>
+
+  <!-- Exchange hub -->
+  <g filter="url(#lift)">
+    <circle cx="414" cy="308" r="87" fill="#F3EADF" stroke="#D6B99B" stroke-width="2"/>
+    <circle cx="414" cy="308" r="69" fill="url(#hub)"/>
+    <circle cx="414" cy="308" r="49" fill="none" stroke="#F3EADF" stroke-opacity=".26" stroke-width="1.5"/>
+    <path d="M386 299c3-15 15-25 30-25 11 0 21 5 27 14m-1-15v17h-17M442 317c-3 15-15 25-30 25-11 0-21-5-27-14m1 15v-17h17" fill="none" stroke="#F3EADF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="414" cy="308" r="7" fill="#D6B99B"/>
+  </g>
+
+  <!-- Factory capacity panel -->
+  <g filter="url(#lift)" transform="rotate(6 597 353)">
+    <rect x="493" y="226" width="218" height="244" rx="22" fill="url(#dark-card)" stroke="#B8754D" stroke-opacity=".52" stroke-width="1.5"/>
+    <circle cx="602" cy="313" r="57" fill="#574034" stroke="#B8754D" stroke-opacity=".8" stroke-width="2"/>
+    <circle cx="602" cy="313" r="39" fill="none" stroke="#D6B99B" stroke-opacity=".7" stroke-width="2" stroke-dasharray="2 7"/>
+    <circle cx="602" cy="313" r="21" fill="#713523" stroke="#B8754D" stroke-width="2"/>
+    <path d="M587 318h31m-24-8h17m-23 17h29" stroke="#F3EADF" stroke-linecap="round" stroke-width="3"/>
+    <circle cx="602" cy="256" r="5" fill="#D6B99B"/><circle cx="545" cy="313" r="5" fill="#D6B99B"/><circle cx="659" cy="313" r="5" fill="#D6B99B"/>
+    <rect x="526" y="395" width="108" height="8" rx="4" fill="#F3EADF" opacity=".88"/>
+    <rect x="526" y="415" width="155" height="6" rx="3" fill="#F3EADF" opacity=".27"/>
+    <rect x="526" y="431" width="127" height="6" rx="3" fill="#F3EADF" opacity=".18"/>
+  </g>
+
+  <!-- Active connections -->
+  <path d="M333 283c27-18 49-22 70-18m23 86c23 15 49 18 75 8" fill="none" stroke="#B8754D" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8"/>
+  <g fill="#F3EADF" stroke="#984A32" stroke-width="3"><circle cx="355" cy="272" r="8"/><circle cx="474" cy="363" r="8"/></g>
+  <circle cx="113" cy="456" r="8" fill="#B8754D"/><circle cx="711" cy="173" r="6" fill="#984A32"/><circle cx="703" cy="510" r="10" fill="#D6B99B" stroke="#F3EADF" stroke-width="4"/>
+  <path d="M125 458h29m-8-8 9 8-9 8M668 174h28m-8-8 9 8-9 8" fill="none" stroke="#713523" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

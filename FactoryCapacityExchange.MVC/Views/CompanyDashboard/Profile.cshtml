@@ -1,0 +1,21 @@
+@model FactoryCapacityExchange.MVC.ViewModels.CompanyProfileSetupViewModel
+@{ ViewData["Title"] = "Company Profile"; }
+<div class="company-dashboard">
+    <partial name="_CompanySidebar" />
+    <div class="company-dashboard-main">
+        <header class="company-dashboard-header"><div><p class="company-eyebrow">COMPANY WORKSPACE</p><h1>Company Profile</h1><p class="company-welcome">Manage the organization details shown in your workspace.</p></div></header>
+        @if (!string.IsNullOrWhiteSpace(Model.Message)) { <div class="alert company-dashboard-alert" role="alert">@Model.Message</div> }
+        <section class="company-workflow-card company-form-card">
+            <form asp-controller="CompanyDashboard" asp-action="Profile" method="post" asp-antiforgery="true">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+                <div class="mb-3"><label asp-for="CompanyName" class="form-label">Company name <span aria-hidden="true">*</span></label><input asp-for="CompanyName" class="form-control" maxlength="150" autocomplete="organization" /><span asp-validation-for="CompanyName" class="text-danger"></span></div>
+                <div class="mb-3"><label asp-for="City" class="form-label">City</label><input asp-for="City" class="form-control" maxlength="100" autocomplete="address-level2" /><span asp-validation-for="City" class="text-danger"></span></div>
+                <div class="mb-3"><label asp-for="Address" class="form-label">Address</label><input asp-for="Address" class="form-control" maxlength="250" autocomplete="street-address" /><span asp-validation-for="Address" class="text-danger"></span></div>
+                <div class="mb-4"><label asp-for="Description" class="form-label">Description</label><textarea asp-for="Description" class="form-control" rows="4" maxlength="500"></textarea><span asp-validation-for="Description" class="text-danger"></span></div>
+                <button type="submit" class="btn company-workflow-primary">Save Profile</button>
+            </form>
+        </section>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
+

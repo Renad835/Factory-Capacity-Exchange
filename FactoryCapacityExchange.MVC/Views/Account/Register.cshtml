@@ -1,0 +1,22 @@
+@model FactoryCapacityExchange.MVC.ViewModels.RegistrationViewModel
+@{ ViewData["Title"] = "Create account"; }
+<section class="auth-layout auth-register-layout">
+    <div class="auth-story"><a class="auth-brand" asp-controller="Home" asp-action="Index"><img class="site-logo" src="~/assets/fce-logo.svg" alt="" aria-hidden="true" /><span>Factory Capacity Exchange</span></a><p class="landing-eyebrow">JOIN THE EXCHANGE</p><h1>Start with the right workspace.</h1><p>Create a Company or Factory account. You can complete your organization profile after signing in.</p><div class="auth-story-note"><span aria-hidden="true">✦</span><span>Factory profiles are reviewed before they can submit quotations.</span></div></div>
+    <div class="auth-panel">
+        <div class="auth-panel-heading"><p class="landing-eyebrow">NEW ACCOUNT</p><h2>Create your account</h2><p>Choose the workspace that matches how you will use the platform.</p></div>
+        @if (TempData["AccountNotice"] is string notice) { <div class="alert alert-success" role="status">@notice</div> }
+        @if (Model.Message is not null) { <div class="alert alert-warning" role="alert">@Model.Message</div> }
+        <div asp-validation-summary="ModelOnly" class="validation-summary" role="alert"></div>
+        <form asp-action="Register" method="post" asp-antiforgery="true" data-loading-form>
+            <div class="auth-field"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" autocomplete="name" placeholder="Your name" /><span asp-validation-for="Name" class="field-validation"></span></div>
+            <div class="auth-field"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" autocomplete="email" placeholder="you@company.com" /><span asp-validation-for="Email" class="field-validation"></span></div>
+            <div class="auth-field"><label asp-for="Phone" class="form-label"></label><input asp-for="Phone" class="form-control" autocomplete="tel" placeholder="Optional" /><span asp-validation-for="Phone" class="field-validation"></span></div>
+            <div class="auth-field"><label asp-for="Role" class="form-label">I am joining as</label><select asp-for="Role" class="form-select"><option value="Company">A company looking for manufacturing</option><option value="Factory">A factory offering capacity</option></select><span asp-validation-for="Role" class="field-validation"></span></div>
+            <div class="auth-field"><div class="auth-label-row"><label asp-for="Password" class="form-label"></label><span>8–128 characters</span></div><div class="password-input-wrap"><input asp-for="Password" class="form-control" autocomplete="new-password" placeholder="Create a password" /><button class="password-toggle" type="button" data-password-toggle aria-label="Show password">Show</button></div><span asp-validation-for="Password" class="field-validation"></span></div>
+            <div class="auth-field"><label asp-for="ConfirmPassword" class="form-label"></label><div class="password-input-wrap"><input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" placeholder="Enter it again" /><button class="password-toggle" type="button" data-password-toggle aria-label="Show password">Show</button></div><span asp-validation-for="ConfirmPassword" class="field-validation"></span></div>
+            <button type="submit" class="btn auth-submit" data-loading-button data-loading-label="Creating account…">Create account <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="auth-switch">Already registered? <a asp-action="Login">Sign in</a></p>
+    </div>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

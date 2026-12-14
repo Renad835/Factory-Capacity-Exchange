@@ -1,0 +1,13 @@
+@model FactoryCapacityExchange.MVC.ViewModels.MessageUnreadBadgeViewModel
+@{
+    var accessibleLabel = Model.UnreadCount > 0 && !Model.IsCountUnavailable
+        ? $"Messages, {Model.UnreadCount} unread"
+        : "Messages";
+}
+<a class="site-icon-link" asp-controller="Messages" asp-action="Index" aria-label="@accessibleLabel" title="@accessibleLabel">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v12H9l-5 4zM8 9h8M8 13h5" /></svg>
+    @if (!Model.IsCountUnavailable && Model.UnreadCount > 0)
+    {
+        <span class="notification-bell-count" aria-hidden="true">@(Model.UnreadCount > 99 ? "99+" : Model.UnreadCount)</span>
+    }
+</a>

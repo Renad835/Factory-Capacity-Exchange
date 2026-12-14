@@ -1,0 +1,4 @@
+@model FactoryCapacityExchange.MVC.ViewModels.ManufacturingRequestDto
+@{ViewData["Title"]="Request Details";}
+<div class="admin-workspace"><partial name="_AdminSidebar"/><main class="admin-main"><p class="admin-eyebrow">REQUEST #@Model.RequestId</p><h1>@Model.ProductName</h1><section class="admin-card"><dl class="admin-details"><dt>Company</dt><dd>@Model.CompanyName (#@Model.CompanyId)</dd><dt>Category</dt><dd>@Model.CategoryName</dd><dt>Quantity</dt><dd>@Model.Quantity</dd><dt>Material</dt><dd>@(Model.Material??"—")</dd><dt>Deadline</dt><dd>@Model.Deadline.ToString("D")</dd><dt>Status</dt><dd>@Model.Status</dd><dt>Created</dt><dd>@Model.CreatedAt.ToString("g")</dd><dt>Description</dt><dd>@(Model.Description??"—")</dd></dl></section><p><a class="btn admin-primary" asp-controller="RequestFiles" asp-action="Index" asp-route-requestId="@Model.RequestId">View request files</a></p><a asp-action="Requests">Back to requests</a></main></div>
+

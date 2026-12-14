@@ -1,0 +1,33 @@
+@model FactoryCapacityExchange.MVC.ViewModels.CompanyRequestListViewModel
+@{ ViewData["Title"] = "My Requests"; }
+<div class="company-dashboard">
+    <partial name="_CompanySidebar" />
+    <div class="company-dashboard-main">
+        <header class="company-dashboard-header">
+            <div><p class="company-eyebrow">COMPANY WORKSPACE</p><h1>My Requests</h1><p class="company-welcome">Review your manufacturing requests and their current progress.</p></div>
+            <a class="btn company-workflow-primary" asp-action="Create">Create Request</a>
+        </header>
+        @if (TempData["CompanySuccess"] is string success) { <div class="alert company-dashboard-alert company-dashboard-alert-success" role="status">@success</div> }
+        @if (TempData["CompanyError"] is string error) { <div class="alert company-dashboard-alert" role="alert">@error</div> }
+        @if (!string.IsNullOrWhiteSpace(Model.Message)) { <div class="alert company-dashboard-alert" role="status">@Model.Message</div> }
+        @if (Model.Requests.Count == 0)
+        {
+            <section class="company-workflow-card company-workflow-empty"><div class="company-empty-icon" aria-hidden="true">▤</div><h2>No manufacturing requests yet</h2><p>Create your first request to invite verified factories to submit quotations.</p><a class="btn company-workflow-primary" asp-action="Create">Create Manufacturing Request</a></section>
+        }
+        else
+        {
+            <section class="company-workflow-card">
+                <div class="company-section-heading"><div><p class="company-eyebrow">REQUEST HISTORY</p><h2>@Model.Requests.Count requests</h2></div></div>
+                <div class="table-responsive company-table-wrap"><table class="table company-requests-table align-middle mb-0">
+                    <thead><tr><th>Request</th><th>Product</th><th>Category</th><th>Quantity</th><th>Deadline</th><th>Status</th><th>Created</th><th></th></tr></thead>
+                    <tbody>@foreach (var request in Model.Requests)
+                    {
+                        <tr><td><span class="request-id">#@request.RequestId</span></td><td><span class="request-product">@request.ProductName</span></td><td>@request.CategoryName</td><td>@request.Quantity.ToString("N0")</td><td>@request.Deadline.ToString("dd MMM yyyy")</td><td><span class="request-status request-status-@request.Status.ToLowerInvariant()">@request.Status</span></td><td>@request.CreatedAt.ToString("dd MMM yyyy")</td><td><a class="company-workflow-link" asp-action="Details" asp-route-id="@request.RequestId">View details</a></td></tr>
+                    }</tbody>
+                </table></div>
+            </section>
+        }
+    </div>
+</div>
+
+

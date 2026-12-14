@@ -1,0 +1,44 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var accountName = User.FindFirst("Name")?.Value ?? "Company account";
+    var initial = string.IsNullOrWhiteSpace(accountName) ? "C" : accountName[..1].ToUpperInvariant();
+}
+<aside class="company-sidebar" aria-label="Company navigation">
+    <a class="company-brand" asp-controller="CompanyDashboard" asp-action="Index">
+        <img class="fce-logo-compact" src="~/assets/fce-logo-cream.svg" alt="" aria-hidden="true" />
+        <span class="company-brand-name">Factory Capacity Exchange</span>
+    </a>
+    <div class="company-sidebar-label">Workspace</div>
+    <nav class="company-nav">
+        <a class="company-nav-link @(controller == "CompanyDashboard" && action == "Index" ? "active" : string.Empty)" asp-controller="CompanyDashboard" asp-action="Index">
+            <span class="company-nav-icon" aria-hidden="true">⌂</span><span>Dashboard</span>
+        </a>
+        <a class="company-nav-link @(controller == "CompanyRequests" && action != "Create" ? "active" : string.Empty)" asp-controller="CompanyRequests" asp-action="Index">
+            <span class="company-nav-icon" aria-hidden="true">▤</span><span>My Requests</span>
+        </a>
+        <a class="company-nav-link @(controller == "CompanyRequests" && action == "Create" ? "active" : string.Empty)" asp-controller="CompanyRequests" asp-action="Create">
+            <span class="company-nav-icon" aria-hidden="true">＋</span><span>Create Request</span>
+        </a>
+        <a class="company-nav-link @(controller == "CompanyOrders" ? "active" : string.Empty)" asp-controller="CompanyOrders" asp-action="Index">
+            <span class="company-nav-icon" aria-hidden="true">↗</span><span>Orders</span>
+        </a>
+        <a class="company-nav-link @(controller == "Messages" ? "active" : string.Empty)" asp-controller="Messages" asp-action="Index"><span class="company-nav-icon" aria-hidden="true">✉</span><span>Messages</span></a>
+        <a class="company-nav-link @(controller == "Notifications" ? "active" : string.Empty)" asp-controller="Notifications" asp-action="Index"><span class="company-nav-icon" aria-hidden="true">♧</span><span>Notifications </span></a>
+        <a class="company-nav-link @(controller == "Ratings" ? "active" : string.Empty)" asp-controller="Ratings" asp-action="Index"><span class="company-nav-icon" aria-hidden="true">★</span><span>Ratings</span></a>
+        <a class="company-nav-link @(controller == "CompanyDashboard" && action == "Profile" ? "active" : string.Empty)" asp-controller="CompanyDashboard" asp-action="Profile">
+            <span class="company-nav-icon" aria-hidden="true">○</span><span>Profile</span>
+        </a>
+    </nav>
+    <div class="company-sidebar-footer">
+        <div class="company-sidebar-user">
+            <span class="company-user-avatar" aria-hidden="true">@initial</span>
+            <span class="company-user-name">@accountName</span>
+        </div>
+        <form asp-controller="Account" asp-action="Logout" method="post" asp-antiforgery="true">
+            <button type="submit" class="company-logout-button"><span aria-hidden="true">↪</span><span>Log out</span></button>
+        </form>
+    </div>
+</aside>
+
+

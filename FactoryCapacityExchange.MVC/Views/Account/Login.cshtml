@@ -1,0 +1,19 @@
+@model FactoryCapacityExchange.MVC.Models.LoginViewModel
+@{ ViewData["Title"] = "Sign in"; }
+<section class="auth-layout">
+    <div class="auth-story"><a class="auth-brand" asp-controller="Home" asp-action="Index"><img class="site-logo" src="~/assets/fce-logo.svg" alt="" aria-hidden="true" /><span>Factory Capacity Exchange</span></a><p class="landing-eyebrow">YOUR WORKSPACE, CONNECTED</p><h1>Welcome back to the exchange.</h1><p>Continue coordinating requests, capacity, quotations and orders with your team.</p><div class="auth-story-note"><span aria-hidden="true">✦</span><span>One place for the production relationships that move work forward.</span></div></div>
+    <div class="auth-panel">
+        <div class="auth-panel-heading"><p class="landing-eyebrow">ACCOUNT ACCESS</p><h2>Sign in</h2><p>Use the email and password for your Factory Capacity Exchange account.</p></div>
+        @if (ViewBag.SessionExpired == true) { <div class="alert alert-warning" role="alert">Your session expired. Please sign in again.</div> }
+        @if (ViewBag.AccountNotice is string accountNotice) { <div class="alert alert-success" role="status">@accountNotice</div> }
+        <div asp-validation-summary="ModelOnly" class="validation-summary" role="alert"></div>
+        <form asp-action="Login" method="post" asp-antiforgery="true" data-loading-form>
+            <input asp-for="ReturnUrl" type="hidden" />
+            <div class="auth-field"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" autocomplete="username" autofocus placeholder="you@company.com" /><span asp-validation-for="Email" class="field-validation"></span></div>
+            <div class="auth-field"><div class="auth-label-row"><label asp-for="Password" class="form-label"></label><span>8–128 characters</span></div><div class="password-input-wrap"><input asp-for="Password" class="form-control" autocomplete="current-password" placeholder="Enter your password" /><button class="password-toggle" type="button" data-password-toggle aria-label="Show password">Show</button></div><span asp-validation-for="Password" class="field-validation"></span></div>
+            <button type="submit" class="btn auth-submit" data-loading-button data-loading-label="Signing in…">Sign in <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="auth-switch">New to the exchange? <a asp-action="Register">Create an account</a></p>
+    </div>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

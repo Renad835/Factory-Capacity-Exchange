@@ -1,0 +1,28 @@
+@model FactoryCapacityExchange.MVC.ViewModels.CompanyOrderListViewModel
+@{ ViewData["Title"] = "Orders"; }
+<div class="company-dashboard">
+    <partial name="_CompanySidebar" />
+    <div class="company-dashboard-main">
+        <header class="company-dashboard-header"><div><p class="company-eyebrow">COMPANY WORKSPACE</p><h1>Orders</h1><p class="company-welcome">Track orders created from accepted factory quotations.</p></div></header>
+        @if (TempData["CompanySuccess"] is string success) { <div class="alert company-dashboard-alert company-dashboard-alert-success" role="status">@success</div> }
+        @if (TempData["CompanyError"] is string error) { <div class="alert company-dashboard-alert" role="alert">@error</div> }
+        @if (!string.IsNullOrWhiteSpace(Model.Message)) { <div class="alert company-dashboard-alert" role="status">@Model.Message</div> }
+        @if (Model.Orders.Count == 0)
+        {
+            <section class="company-workflow-card company-workflow-empty"><div class="company-empty-icon" aria-hidden="true">↗</div><h2>No orders yet</h2><p>When you accept a quotation, its order will be listed here.</p><a class="btn company-workflow-secondary" asp-controller="CompanyRequests" asp-action="Index">View My Requests</a></section>
+        }
+        else
+        {
+            <section class="company-workflow-card"><div class="company-section-heading"><div><p class="company-eyebrow">ORDER HISTORY</p><h2>@Model.Orders.Count orders</h2></div></div>
+                <div class="table-responsive company-table-wrap"><table class="table company-requests-table align-middle mb-0"><thead><tr><th>Order</th><th>Product / Request</th><th>Factory</th><th>Total</th><th>Order date</th><th>Status</th><th></th></tr></thead><tbody>
+                @foreach (var order in Model.Orders)
+                {
+                    <tr><td><span class="request-id">#@order.OrderId</span></td><td>@order.ProductName <span class="request-material">Request #@order.RequestId</span></td><td>@order.FactoryName</td><td>@order.TotalPrice.ToString("N2")</td><td>@order.OrderDate.ToString("dd MMM yyyy")</td><td><span class="request-status request-status-@order.CurrentStatus.ToLowerInvariant()">@order.CurrentStatus</span></td><td><a class="company-workflow-link" asp-action="Details" asp-route-id="@order.OrderId">View details</a></td></tr>
+                }
+                </tbody></table></div>
+            </section>
+        }
+    </div>
+</div>
+
+

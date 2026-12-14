@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" role="img" aria-labelledby="title desc">
+  <title id="title">Precision manufacturing floor</title>
+  <desc id="desc">A warm industrial illustration of connected production stations, robotic equipment, and a factory network.</desc>
+  <defs>
+    <linearGradient id="backdrop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F3EADF"/><stop offset="1" stop-color="#D6B99B"/></linearGradient>
+    <linearGradient id="machine" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#984A32"/><stop offset="1" stop-color="#3B241B"/></linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F3EADF"/><stop offset="1" stop-color="#D6B99B"/></linearGradient>
+    <pattern id="floor-grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0v34" fill="none" stroke="#3B241B" stroke-opacity=".08" stroke-width="1"/></pattern>
+    <filter id="lift" x="-25%" y="-25%" width="150%" height="170%"><feDropShadow dx="0" dy="18" stdDeviation="13" flood-color="#3B241B" flood-opacity=".2"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <rect x="30" y="26" width="840" height="598" rx="40" fill="url(#backdrop)"/>
+  <rect x="30" y="26" width="840" height="598" rx="40" fill="url(#floor-grid)"/>
+  <ellipse cx="475" cy="505" rx="330" ry="45" fill="#3B241B" opacity=".13" filter="url(#soft)"/>
+  <path d="M75 426 463 315l362 106-379 127z" fill="#F3EADF" opacity=".55" stroke="#3B241B" stroke-opacity=".15" stroke-width="2"/>
+  <path d="m120 446 323 94m-255-141 324 95m-236-119 326 95m-239-119 323 95M244 483l93-28m11 53 99-30m9 58 103-32m7 61 110-34" fill="none" stroke="#3B241B" stroke-opacity=".09" stroke-width="2"/>
+  <g opacity=".72" fill="none" stroke="#B8754D" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 12">
+    <path d="M126 281c97-127 186-129 272-31s184 90 302-8"/>
+    <path d="M139 298c93-101 165-104 238-31m296 19c-63 53-115 66-169 45"/>
+  </g>
+  <g filter="url(#lift)">
+    <!-- CNC cell -->
+    <path d="M113 238h205v185H113z" fill="url(#machine)"/>
+    <path d="M113 238h205v24H113z" fill="#B8754D"/>
+    <path d="M131 277h169v117H131z" fill="#3B241B" stroke="#B8754D" stroke-width="4"/>
+    <path d="M147 293h137v73H147z" fill="url(#steel)"/>
+    <path d="M181 293v28h67v-28m-33 0v43" fill="none" stroke="#984A32" stroke-width="7" stroke-linecap="round"/>
+    <path d="M164 376h105" stroke="#3B241B" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="278" cy="406" r="5" fill="#D6B99B"/><circle cx="298" cy="406" r="5" fill="#D6B99B"/>
+    <!-- robotic arm station -->
+    <path d="M373 317h166v117H373z" fill="#3B241B"/>
+    <path d="M389 333h134v81H389z" fill="#E9D9C7"/>
+    <path d="M446 413v-24l25-24 32 7 22-29" fill="none" stroke="#984A32" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="471" cy="365" r="13" fill="#D6B99B" stroke="#3B241B" stroke-width="5"/>
+    <circle cx="525" cy="338" r="11" fill="#D6B99B" stroke="#3B241B" stroke-width="5"/>
+    <path d="m526 337 19-19m-12 23 16 9" stroke="#3B241B" stroke-width="5" stroke-linecap="round"/>
+    <path d="M390 434h133" stroke="#B8754D" stroke-width="8"/>
+    <!-- assembly line -->
+    <path d="M582 278h196v143H582z" fill="url(#machine)"/>
+    <path d="M601 296h158v95H601z" fill="#3B241B"/>
+    <path d="M614 319h128v53H614z" fill="url(#steel)"/>
+    <path d="M604 406h153m-136 0v19m119-19v19" stroke="#B8754D" stroke-width="8" stroke-linecap="round"/>
+    <g fill="#984A32" stroke="#3B241B" stroke-width="4"><rect x="631" y="333" width="31" height="27" rx="4"/><rect x="673" y="333" width="31" height="27" rx="4"/><rect x="715" y="333" width="18" height="27" rx="4"/></g>
+  </g>
+  <!-- connected capacity nodes -->
+  <g filter="url(#lift)">
+    <circle cx="120" cy="185" r="37" fill="#F3EADF" stroke="#D6B99B" stroke-width="4"/>
+    <path d="M101 193h38v-22l-13 9v-9l-13 9v-9l-12 9zm8 9v-10m11 10v-10m11 10v-10" fill="#984A32" stroke="#3B241B" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="750" cy="213" r="37" fill="#F3EADF" stroke="#D6B99B" stroke-width="4"/>
+    <path d="M730 215h40m-17-16 17 16-17 16m-6-32v32" fill="none" stroke="#984A32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g fill="#D6B99B" stroke="#F3EADF" stroke-width="5"><circle cx="345" cy="241" r="11"/><circle cx="681" cy="282" r="10"/><circle cx="565" cy="269" r="8"/></g>
+  <path d="M86 572h730" stroke="#3B241B" stroke-opacity=".2" stroke-width="2"/>
+  <text x="90" y="599" fill="#3B241B" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="3">CONNECTED PRODUCTION CAPACITY</text>
+</svg>
